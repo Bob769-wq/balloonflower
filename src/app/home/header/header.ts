@@ -99,153 +99,6 @@ interface NavList {
             </li>
           </ul>
         </div>
-
-        <div
-          class="fixed inset-0 bg-black bg-opacity-50 z-40"
-          [class]="isMenuOpen() ? 'opacity-100' : 'opacity-0 pointer-events-none'"
-          (click)="toggleMenu()"
-        ></div>
-        <div
-          class="fixed top-0 h-full right-0 w-72 z-50 overflow-y-auto transition-transform duration-500 bg-white"
-          [class]="isMenuOpen() ? 'translate-x-0' : 'translate-x-full'"
-        >
-          @if (currentMenu() === 'main') {
-            <form [formGroup]="form" (submit)="submit()" class="pt-6 px-6 pb-4 border-b">
-              <div class="relative">
-                <input
-                  formControlName="searchControl"
-                  type="text"
-                  class="py-3 px-4 focus-within:outline-none bg-crumb-bg w-full"
-                  placeholder="找商品"
-                />
-                <div class="absolute top-3 right-2">
-                  <button type="submit">
-                    <i class="fa-solid fa-magnifying-glass fa-xs" style="color: #333"></i>
-                  </button>
-                </div>
-              </div>
-            </form>
-            <ul class="flex flex-col py-2 border-b">
-              @for (item of navItem; track item.id) {
-                @if (item.children) {
-                  <li class="text-base font-semibold text-lighter-gray relative">
-                    <a [routerLink]="item.link" class="block py-3 pl-6 w-full">{{ item.title }}</a>
-                    <i
-                      class="fa-solid fa-chevron-down absolute fa-xs top-1/2 right-4"
-                      (click)="toggleSub()"
-                    ></i>
-                  </li>
-                  <ul
-                    class="overflow-hidden transition-all duration-500"
-                    [class]="isSubToggle() ? 'max-h-96' : 'max-h-0'"
-                  >
-                    @for (child of item.children; track child.id) {
-                      <li class="px-10 py-3 text-base text-lighter-gray">
-                        <a [routerLink]="child.link">{{ child.title }}</a>
-                      </li>
-                    }
-                  </ul>
-                } @else {
-                  <li class="text-base font-semibold text-lighter-gray">
-                    <a class="block py-3 pl-6 pr-10">{{ item.title }}</a>
-                  </li>
-                }
-              }
-            </ul>
-            <ul class="flex flex-col border-b py-2">
-              <li class="text-base font-semibold text-lighter-gray">
-                <a routerLink="/log" class="block py-3 pl-6 pr-10">會員登入</a>
-              </li>
-              <li class="text-base font-semibold text-lighter-gray">
-                <a routerLink="/sign-in" class="block py-3 pl-6 pr-10">新用戶註冊</a>
-              </li>
-            </ul>
-            <ul class="flex flex-col py-2">
-              <li class="text-base font-semibold text-lighter-gray py-3 pl-6 cursor-pointer">
-                聯絡我們
-              </li>
-              <li
-                class="text-base font-semibold text-lighter-gray py-3 pl-6 cursor-pointer"
-                (click)="switchToLanguageMenu()"
-              >
-                繁體中文
-              </li>
-              <li
-                class="text-base font-semibold text-lighter-gray py-3 pl-6 cursor-pointer"
-                (click)="switchToCurrencyMenu()"
-              >
-                $TWD
-              </li>
-            </ul>
-          }
-          @if (currentMenu() === 'currency') {
-            <div class="pt-8 pb-3 px-6">
-              <div
-                class="flex items-center gap-4 font-semibold text-lighter-gray cursor-pointer"
-                (click)="switchToMainMenu()"
-              >
-                <p><i class="fa-solid fa-chevron-left fa-xs"></i></p>
-                <p>貨幣</p>
-              </div>
-            </div>
-            <ul class="py-2">
-              @for (item of currencyItem; track item.id) {
-                <li
-                  class="text-base text-lighter-gray cursor-pointer"
-                  (click)="selectDollar(item.id)"
-                >
-                  <a class="block py-3 px-6">{{ item.currency }}</a>
-                </li>
-              }
-            </ul>
-          }
-          @if (currentMenu() === 'language') {
-            <div class="pt-8 pb-3 px-6">
-              <div
-                class="flex items-center gap-4 font-semibold text-lighter-gray cursor-pointer"
-                (click)="switchToMainMenu()"
-              >
-                <p><i class="fa-solid fa-chevron-left fa-xs"></i></p>
-                <p>語言</p>
-              </div>
-            </div>
-            <ul class="py-2">
-              @for (item of languageItem; track item.id) {
-                <li
-                  class="text-base text-lighter-gray cursor-pointer"
-                  (click)="selectLanguage(item.id)"
-                >
-                  <a class="block py-3 px-6">{{ item.language }}</a>
-                </li>
-              }
-            </ul>
-          }
-        </div>
-
-        @if (isSearchOpen()) {
-          <form
-            (submit)="submit()"
-            [formGroup]="form"
-            class="fixed w-screen h-screen bg-white opacity-90 top-0 left-0 z-50 flex justify-center items-center bg-transparent"
-          >
-            <div class="w-1/2 flex flex-col ">
-              <div class="flex justify-end mb-16 cursor-pointer hover:text-button-brown">
-                <i class="fa-solid fa-x fa-2xl" (click)="toggleSearchBar()"></i>
-              </div>
-              <div class="relative">
-                <button type="submit" class="absolute top-9 right-0 hover:text-button-brown">
-                  <i class="fa-solid fa-magnifying-glass fa-2xl "></i>
-                </button>
-                <input
-                  formControlName="searchControl"
-                  type="text"
-                  placeholder="找商品"
-                  class="w-full py-7 font-semibold text-3xl text-center border-b text-border-gray border-border-gray focus-within:outline-none"
-                />
-              </div>
-            </div>
-          </form>
-        }
         <a routerLink="/" class="media-screen-1200:flex justify-center hidden"
           ><img src="/logo.webp" alt="logo" class="max-h-24"
         /></a>
@@ -296,6 +149,152 @@ interface NavList {
         </div>
       </div>
     </header>
+
+    <!--Search部分-->
+    @if (isSearchOpen()) {
+      <form
+        (submit)="submit()"
+        [formGroup]="form"
+        class="fixed w-screen h-screen bg-white opacity-90 top-0 left-0 z-50 flex justify-center items-center bg-transparent"
+      >
+        <div class="w-1/2 flex flex-col ">
+          <div class="flex justify-end mb-16 cursor-pointer hover:text-button-brown">
+            <i class="fa-solid fa-x fa-2xl" (click)="toggleSearchBar()"></i>
+          </div>
+          <div class="relative">
+            <button type="submit" class="absolute top-9 right-0 hover:text-button-brown">
+              <i class="fa-solid fa-magnifying-glass fa-2xl "></i>
+            </button>
+            <input
+              formControlName="searchControl"
+              type="text"
+              placeholder="找商品"
+              class="w-full py-7 font-semibold text-3xl text-center border-b text-border-gray border-border-gray focus-within:outline-none"
+            />
+          </div>
+        </div>
+      </form>
+    }
+
+    <!--    Menu部分-->
+    <div
+      class="fixed inset-0 bg-black bg-opacity-50 z-40"
+      [class]="isMenuOpen() ? 'opacity-100' : 'opacity-0 pointer-events-none'"
+      (click)="toggleMenu()"
+    ></div>
+    <div
+      class="fixed top-0 h-full right-0 w-72 z-50 overflow-y-auto transition-transform duration-500 bg-white"
+      [class]="isMenuOpen() ? 'translate-x-0' : 'translate-x-full'"
+    >
+      @if (currentMenu() === 'main') {
+        <form [formGroup]="form" (submit)="submit()" class="pt-6 px-6 pb-4 border-b">
+          <div class="relative">
+            <input
+              formControlName="searchControl"
+              type="text"
+              class="py-3 px-4 focus-within:outline-none bg-crumb-bg w-full"
+              placeholder="找商品"
+            />
+            <div class="absolute top-3 right-2">
+              <button type="submit">
+                <i class="fa-solid fa-magnifying-glass fa-xs" style="color: #333"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+        <ul class="flex flex-col py-2 border-b">
+          @for (item of navItem; track item.id) {
+            @if (item.children) {
+              <li class="text-base font-semibold text-lighter-gray relative">
+                <a [routerLink]="item.link" class="block py-3 pl-6 w-full">{{ item.title }}</a>
+                <i
+                  class="fa-solid fa-chevron-down absolute fa-xs top-1/2 right-4 cursor-pointer"
+                  (click)="toggleSub()"
+                ></i>
+              </li>
+              <ul
+                class="overflow-hidden transition-all duration-500"
+                [class]="isSubToggle() ? 'max-h-96' : 'max-h-0'"
+              >
+                @for (child of item.children; track child.id) {
+                  <li class="px-10 py-3 text-base text-lighter-gray">
+                    <a [routerLink]="child.link">{{ child.title }}</a>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <li class="text-base font-semibold text-lighter-gray">
+                <a class="block py-3 pl-6 pr-10">{{ item.title }}</a>
+              </li>
+            }
+          }
+        </ul>
+        <ul class="flex flex-col border-b py-2">
+          <li class="text-base font-semibold text-lighter-gray">
+            <a routerLink="/log" class="block py-3 pl-6 pr-10">會員登入</a>
+          </li>
+          <li class="text-base font-semibold text-lighter-gray">
+            <a routerLink="/sign-in" class="block py-3 pl-6 pr-10">新用戶註冊</a>
+          </li>
+        </ul>
+        <ul class="flex flex-col py-2">
+          <li class="text-base font-semibold text-lighter-gray py-3 pl-6 cursor-pointer">
+            聯絡我們
+          </li>
+          <li
+            class="text-base font-semibold text-lighter-gray py-3 pl-6 cursor-pointer"
+            (click)="switchToLanguageMenu()"
+          >
+            繁體中文
+          </li>
+          <li
+            class="text-base font-semibold text-lighter-gray py-3 pl-6 cursor-pointer"
+            (click)="switchToCurrencyMenu()"
+          >
+            $TWD
+          </li>
+        </ul>
+      }
+      @if (currentMenu() === 'currency') {
+        <div class="pt-8 pb-3 px-6">
+          <div
+            class="flex items-center gap-4 font-semibold text-lighter-gray cursor-pointer"
+            (click)="switchToMainMenu()"
+          >
+            <p><i class="fa-solid fa-chevron-left fa-xs"></i></p>
+            <p>貨幣</p>
+          </div>
+        </div>
+        <ul class="py-2">
+          @for (item of currencyItem; track item.id) {
+            <li class="text-base text-lighter-gray cursor-pointer" (click)="selectDollar(item.id)">
+              <a class="block py-3 px-6">{{ item.currency }}</a>
+            </li>
+          }
+        </ul>
+      }
+      @if (currentMenu() === 'language') {
+        <div class="pt-8 pb-3 px-6">
+          <div
+            class="flex items-center gap-4 font-semibold text-lighter-gray cursor-pointer"
+            (click)="switchToMainMenu()"
+          >
+            <p><i class="fa-solid fa-chevron-left fa-xs"></i></p>
+            <p>語言</p>
+          </div>
+        </div>
+        <ul class="py-2">
+          @for (item of languageItem; track item.id) {
+            <li
+              class="text-base text-lighter-gray cursor-pointer"
+              (click)="selectLanguage(item.id)"
+            >
+              <a class="block py-3 px-6">{{ item.language }}</a>
+            </li>
+          }
+        </ul>
+      }
+    </div>
   `,
   styles: ``,
 })
